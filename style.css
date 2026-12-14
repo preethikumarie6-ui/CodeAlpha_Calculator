@@ -1,0 +1,233 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: #111315;
+    font-family: 'DM Sans', sans-serif;
+    color: #ffffff;
+}
+
+/* CALCULATOR CONTAINER */
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    background: #1c1f22;
+    border: 1px solid #303438;
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* HEADER */
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #92989d;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.calculator-header h1 {
+    margin-top: 7px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.calculator-header h1 span {
+    color: #ff914d;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #a8adaf;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #69c58a;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #69c58a;
+}
+
+/* DISPLAY */
+
+.display {
+    min-height: 145px;
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #141719;
+    border: 1px solid #2e3438;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.display-label {
+    align-self: flex-start;
+    color: #727a80;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.expression {
+    width: 100%;
+    min-height: 25px;
+    color: #858d92;
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    width: 100%;
+    color: #ffffff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 9vw, 43px);
+    font-weight: 500;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* KEYPAD */
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.key {
+    height: 64px;
+    border: 1px solid #30363a;
+    border-radius: 14px;
+    background: #292e32;
+    color: #f4f5f5;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.key:hover {
+    background: #394046;
+    border-color: #525b62;
+    transform: translateY(-2px);
+}
+
+.key:active {
+    transform: scale(0.94);
+}
+
+/* SPECIAL BUTTONS */
+
+.function {
+    background: #353b40;
+    color: #ffad75;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.function:hover {
+    background: #454d53;
+}
+
+.operator {
+    background: #3b3029;
+    color: #ff9b5e;
+    font-size: 24px;
+    border-color: #554033;
+}
+
+.operator:hover {
+    background: #554033;
+}
+
+.equals {
+    background: #ff914d;
+    color: #171717;
+    border-color: #ff914d;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.equals:hover {
+    background: #ffaa70;
+    border-color: #ffaa70;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* FOOTER */
+
+.calculator-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 17px;
+    border-top: 1px solid #303438;
+    color: #737b80;
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 420px) {
+    .calculator {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .keypad {
+        gap: 9px;
+    }
+
+    .key {
+        height: 60px;
+        border-radius: 12px;
+    }
+
+    .display {
+        min-height: 135px;
+    }
+}
+
+@media (max-height: 650px) {
+    body {
+        align-items: flex-start;
+    }
+}
